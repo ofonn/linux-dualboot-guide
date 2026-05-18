@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dual Boot Guide: Windows 11 + Linux Mint Cinnamon</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --mint: #5DAA68;
+    --mint-light: #e8f5ea;
+    --mint-dark: #3d7a47;
+    --blue: #1a73e8;
+    --orange: #f59e0b;
+    --red: #ef4444;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: var(--gray-800);
+    background: white;
+  }
+
+  /* ── Cover Page ── */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #0f1923 0%, #1a2f1e 50%, #0f1923 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(93,170,104,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(93,170,104,0.1) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+  }
+
+  .cover-badge {
+    background: rgba(93,170,104,0.2);
+    border: 1px solid rgba(93,170,104,0.4);
+    color: #7ec882;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+  }
+
+  .cover h1 {
+    font-size: 36pt;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover h1 span { color: #7ec882; }
+
+  .cover-subtitle {
+    font-size: 13pt;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    max-width: 500px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-specs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .spec-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 10px 18px;
+    color: rgba(255,255,255,0.85);
+    font-size: 9pt;
+    font-weight: 500;
+  }
+
+  .spec-pill strong { color: #7ec882; display: block; font-size: 8pt; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+
+  .cover-footer {
+    position: absolute;
+    bottom: 32px;
+    color: rgba(255,255,255,0.3);
+    font-size: 8pt;
+    letter-spacing: 1px;
+  }
+
+  /* ── Layout ── */
+  .content {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 48px;
+  }
+
+  /* ── TOC ── */
+  .toc-page {
+    page-break-after: always;
+    padding-top: 20px;
+  }
+
+  .toc-title {
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--gray-900);
+    border-bottom: 3px solid var(--mint);
+    padding-bottom: 12px;
+    margin-bottom: 28px;
+  }
+
+  .toc-entry {
+    display: flex;
+    align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--gray-200);
+  }
+
+  .toc-num {
+    font-size: 8pt;
+    font-weight: 700;
+    color: var(--mint);
+    background: var(--mint-light);
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-right: 12px;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  .toc-label { font-size: 10pt; color: var(--gray-700); font-weight: 500; }
+  .toc-dots { flex: 1; border-bottom: 1px dotted var(--gray-200); margin: 0 8px; position: relative; top: -3px; }
+
+  /* ── Section Headers ── */
+  .section {
+    page-break-before: always;
+    padding-top: 8px;
+  }
+
+  .section:first-of-type { page-break-before: avoid; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--mint-light);
+  }
+
+  .section-num {
+    background: var(--mint);
+    color: white;
+    font-size: 11pt;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 17pt;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+
+  .section-title small {
+    display: block;
+    font-size: 9pt;
+    font-weight: 400;
+    color: var(--mint-dark);
+    margin-top: 1px;
+  }
+
+  h3 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 20px 0 10px;
+  }
+
+  p { margin-bottom: 10px; }
+
+  /* ── Callout Boxes ── */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .callout-icon { font-size: 14pt; flex-shrink: 0; line-height: 1.4; }
+  .callout-body { flex: 1; }
+  .callout-body strong { display: block; margin-bottom: 3px; font-size: 10pt; }
+  .callout-body p { margin: 0; font-size: 9.5pt; }
+
+  .callout.warning { background: #fffbeb; border-left: 4px solid var(--orange); }
+  .callout.warning .callout-icon { color: var(--orange); }
+  .callout.warning strong { color: #92400e; }
+
+  .callout.danger { background: #fef2f2; border-left: 4px solid var(--red); }
+  .callout.danger .callout-icon { color: var(--red); }
+  .callout.danger strong { color: #991b1b; }
+
+  .callout.tip { background: var(--mint-light); border-left: 4px solid var(--mint); }
+  .callout.tip .callout-icon { color: var(--mint-dark); }
+  .callout.tip strong { color: var(--mint-dark); }
+
+  .callout.info { background: #eff6ff; border-left: 4px solid var(--blue); }
+  .callout.info .callout-icon { color: var(--blue); }
+  .callout.info strong { color: #1e40af; }
+
+  /* ── Steps ── */
+  .steps { counter-reset: step; margin: 16px 0; }
+
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    counter-increment: step;
+    background: var(--gray-900);
+    color: white;
+    font-size: 9pt;
+    font-weight: 700;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-body { flex: 1; }
+  .step-body strong { color: var(--gray-900); font-size: 10.5pt; }
+  .step-body p { margin: 4px 0 0; font-size: 9.5pt; color: var(--gray-700); }
+
+  /* ── Code blocks ── */
+  .cmd {
+    background: var(--gray-900);
+    color: #a8ff78;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 9pt;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    overflow: hidden;
+  }
+
+  .cmd .comment { color: #6b7280; }
+  .cmd .prompt { color: #6ee7b7; user-select: none; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--gray-100);
+    color: var(--mint-dark);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 9pt;
+  }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 9.5pt;
+  }
+
+  th {
+    background: var(--gray-900);
+    color: white;
+    padding: 9px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 9pt;
+    letter-spacing: 0.3px;
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--gray-200);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td { background: var(--gray-50); }
+
+  /* ── Partition diagram ── */
+  .partition-bar {
+    display: flex;
+    height: 52px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 16px 0;
+    border: 1px solid var(--gray-200);
+    font-size: 8.5pt;
+    font-weight: 600;
+  }
+
+  .part { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 2px; }
+  .part span { font-size: 7.5pt; font-weight: 400; opacity: 0.8; }
+  .part-efi  { background: #374151; color: white; width: 3%; min-width: 52px; }
+  .part-win  { background: #1a73e8; color: white; flex: 1; }
+  .part-swap { background: #f59e0b; color: white; width: 8%; min-width: 70px; }
+  .part-linux { background: var(--mint); color: white; flex: 1; }
+
+  /* ── Checklist ── */
+  .checklist { list-style: none; margin: 12px 0; }
+  .checklist li {
+    padding: 6px 0 6px 28px;
+    position: relative;
+    font-size: 10pt;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .checklist li::before {
+    content: '☐';
+    position: absolute;
+    left: 0;
+    color: var(--mint);
+    font-size: 13pt;
+    line-height: 1;
+    top: 5px;
+  }
+
+  /* ── Comparison cards ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+
+  .compare-card {
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .compare-card-header {
+    padding: 12px 16px;
+    font-weight: 700;
+    font-size: 11pt;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compare-card-header.sleep { background: #eff6ff; color: #1e40af; }
+  .compare-card-header.hibernate { background: var(--mint-light); color: var(--mint-dark); }
+
+  .compare-card-body { padding: 14px 16px; }
+  .compare-row { display: flex; gap: 10px; margin-bottom: 8px; font-size: 9.5pt; }
+  .compare-label { font-weight: 600; color: var(--gray-700); min-width: 90px; flex-shrink: 0; }
+  .compare-val { color: var(--gray-800); }
+
+  /* ── Print ── */
+  @media print {
+    body { font-size: 10pt; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { page-break-before: always; }
+    .cmd, table, .callout, .compare-grid, .partition-bar {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  @page {
+    margin: 18mm 16mm;
+    @bottom-center {
+      content: counter(page);
+      font-size: 8pt;
+      color: #9ca3af;
+    }
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* ── Dev section badges ── */
+  .badge {
+    display: inline-block;
+    background: var(--mint-light);
+    color: var(--mint-dark);
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  .badge.android { background: #e8f5e9; color: #2e7d32; }
+  .badge.web { background: #e3f2fd; color: #1565c0; }
+
+  ul { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ COVER -->
+<div class="cover">
+  <div class="cover-badge">Complete Setup Guide</div>
+  <h1>Windows 11 +<br><span>Linux Mint Cinnamon</span><br>Dual Boot</h1>
+  <p class="cover-subtitle">Step-by-step guide to dual booting with Linux as the default — optimized for Android & web development</p>
+  <div class="cover-specs">
+    <div class="spec-pill"><strong>Linux Partition</strong>120 GB</div>
+    <div class="spec-pill"><strong>Distro</strong>Linux Mint Cinnamon</div>
+    <div class="spec-pill"><strong>Default Boot</strong>Linux Mint</div>
+    <div class="spec-pill"><strong>Bootloader</strong>GRUB 2</div>
+    <div class="spec-pill"><strong>Focus</strong>Android + Web Dev</div>
+  </div>
+  <div class="cover-footer">Generated May 2026 &nbsp;·&nbsp; For personal use</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ TOC -->
+<div class="content">
+<div class="toc-page">
+  <div class="toc-title">Table of Contents</div>
+
+  <div class="toc-entry"><span class="toc-num">0</span><span class="toc-label">Sleep vs Hibernate — Understanding the Difference</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">1</span><span class="toc-label">Pre-Installation Checklist</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">2</span><span class="toc-label">Prepare Windows — Disable Fast Startup & Free Space</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">3</span><span class="toc-label">Shrink Windows & Create Partition</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">4</span><span class="toc-label">Download Linux Mint & Create Bootable USB</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">5</span><span class="toc-label">BIOS / UEFI Settings</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">6</span><span class="toc-label">Installing Linux Mint — Step by Step</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">7</span><span class="toc-label">Set Linux as Default Boot (GRUB)</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">8</span><span class="toc-label">Enable Hibernate on Linux Mint</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">9</span><span class="toc-label">Post-Install: Developer Setup</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">10</span><span class="toc-label">Troubleshooting Common Issues</span><span class="toc-dots"></span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 0 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">0</div>
+    <div class="section-title">Sleep vs Hibernate<small>Understanding the difference — and what you actually want</small></div>
+  </div>
+
+  <p>You said what you care about is <strong>resuming from wherever you stopped</strong>. Here is exactly what each mode does:</p>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-card-header sleep">💤 Sleep (Suspend)</div>
+      <div class="compare-card-body">
+        <div class="compare-row"><span class="compare-label">How it works</span><span class="compare-val">Your session stays in RAM. The system draws a tiny trickle of power to keep RAM alive.</span></div>
+        <div class="compare-row"><span class="compare-label">Resume speed</span><span class="compare-val">Instant — 1 to 3 seconds</span></div>
+        <div class="compare-row"><span class="compare-label">Power use</span><span class="compare-val">Very low (but not zero)</span></div>
+        <div class="compare-row"><span class="compare-label">Risk</span><span class="compare-val">If battery dies or power cuts, everything in RAM is lost</span></div>
+        <div class="compare-row"><span class="compare-label">Swap needed</span><span class="compare-val">No</span></div>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="compare-card-header hibernate">🌿 Hibernate</div>
+      <div class="compare-card-body">
+        <div class="compare-row"><span class="compare-label">How it works</span><span class="compare-val">Entire RAM contents are written to disk (swap), then the machine fully powers off.</span></div>
+        <div class="compare-row"><span class="compare-label">Resume speed</span><span class="compare-val">20–60 seconds (reads from disk)</span></div>
+        <div class="compare-row"><span class="compare-label">Power use</span><span class="compare-val">Zero — fully off</span></div>
+        <div class="compare-row"><span class="compare-label">Risk</span><span class="compare-val">None — survives power loss</span></div>
+        <div class="compare-row"><span class="compare-label">Swap needed</span><span class="compare-val">Yes — ≥ your RAM size (16 GB)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">✓</span>
+    <div class="callout-body">
+      <strong>Recommendation for your use case</strong>
+      <p>For day-to-day use, <strong>Sleep</strong> is what you want — instant resume, your terminal, browser, and IDE exactly where you left them. Use <strong>Hibernate</strong> only when leaving the machine off for many hours or overnight. This guide sets up both on Linux Mint.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 1 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Pre-Installation Checklist<small>Do all of this before touching anything</small></div>
+  </div>
+
+  <div class="callout danger">
+    <span class="callout-icon">⚠</span>
+    <div class="callout-body">
+      <strong>Back up first — no exceptions</strong>
+      <p>Partitioning carries real risk. If Disk Management crashes mid-resize, you could lose the Windows partition. Back up before Step 2.</p>
+    </div>
+  </div>
+
+  <ul class="checklist">
+    <li>Back up important files to an external drive or cloud (Google Drive, OneDrive)</li>
+    <li>Create a Windows recovery drive (search "Create a recovery drive" in Start)</li>
+    <li>Know your Windows product key — run <code>wmic path softwarelicensingservice get OA3xOriginalProductKey</code> in PowerShell and save it</li>
+    <li>Have at least an 8 GB USB drive (16 GB preferred) — it will be fully erased</li>
+    <li>Know your WiFi password — you may need to reconnect in Linux</li>
+    <li>Check you have at least 150 GB free on your Windows C: drive (120 GB for Linux + buffer)</li>
+    <li>Note whether your system uses UEFI or Legacy BIOS (almost certainly UEFI on Windows 11)</li>
+    <li>Charge your laptop or plug in — never partition on battery alone</li>
+  </ul>
+
+  <h3>Check free disk space right now</h3>
+  <div class="cmd"><span class="comment"># Run in PowerShell as Administrator</span>
+Get-PSDrive C | Select-Object Used, Free, @{N='Free_GB';E={[math]::Round($_.Free/1GB,1)}}</div>
+
+  <h3>Optional: create extra Windows space before shrinking</h3>
+  <p>If Windows is only staying as a backup OS, clean rebuildable data first. Do not delete <code>pagefile.sys</code> manually; reduce it through Windows settings if needed.</p>
+  <ul class="checklist">
+    <li>Settings → System → Storage → Temporary files → remove Windows Update cleanup, temp files, thumbnails, and Recycle Bin items you do not need</li>
+    <li>Run <code>cleanmgr</code> → "Clean up system files" → remove old update files and delivery optimization cache</li>
+    <li>Clear browser caches and unused browser profiles, but keep any profiles that contain local passwords you care about</li>
+    <li>Remove developer/browser automation caches you will not use on Windows, such as Playwright, Camoufox, npm, pip, and tool caches</li>
+    <li>Uninstall large Windows-only apps you will not use after moving to Linux, such as Office, duplicate IDEs, or old SDKs</li>
+    <li>If space is still tight, reduce the Windows pagefile from 8 GB to 4 GB via Advanced system settings → Performance → Advanced → Virtual memory</li>
+  </ul>
+  <div class="cmd"><span class="comment"># Quick read-only scan of common space hogs</span>
+Get-ChildItem $env:LOCALAPPDATA -Directory -Force | ForEach-Object {
+  $bytes = (Get-ChildItem $_.FullName -Recurse -Force -File -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum
+  [pscustomobject]@{Name=$_.Name; SizeGB=[math]::Round($bytes/1GB,2)}
+} | Sort-Object SizeGB -Descending | Select-Object -First 20</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 2 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Prepare Windows<small>Disable Fast Startup — this is critical for dual boot</small></div>
+  </div>
+
+  <p>Windows Fast Startup keeps the disk in a locked "hibernated" state when you shut down. If Linux tries to mount the Windows partition while it is locked, it will refuse and you risk filesystem corruption. You must disable it.</p>
+
+  <div class="callout danger">
+    <span class="callout-icon">⚠</span>
+    <div class="callout-body">
+      <strong>Fast Startup must be OFF for dual boot</strong>
+      <p>This is the number one cause of "Windows partition corrupted" issues in dual boot setups. Do not skip this step.</p>
+    </div>
+  </div>
+
+  <h3>Disable Fast Startup</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Open Power Options</strong><p>Press <code>Win + R</code>, type <code>powercfg.cpl</code>, press Enter</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Choose what the power buttons do</strong><p>Click "Choose what the power buttons do" in the left sidebar</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Click "Change settings that are currently unavailable"</strong><p>This unlocks the greyed-out checkboxes below</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Uncheck "Turn on fast startup (recommended)"</strong><p>Then click Save changes</p></div></div>
+  </div>
+
+  <p>Or run this in an elevated PowerShell:</p>
+  <div class="cmd"><span class="prompt">PS></span> powercfg /h off
+<span class="comment"># Disables hibernate AND fast startup in one command (you already ran this)</span></div>
+
+  <h3>Also verify: Hibernation is off</h3>
+  <p>You already ran <code>powercfg /h off</code> earlier. You can confirm it worked:</p>
+  <div class="cmd"><span class="prompt">PS></span> powercfg /a
+<span class="comment"># "Hibernate" should NOT appear in the available sleep states list</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 3 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Shrink Windows & Create the Partition<small>Making room for the 120 GB Linux install</small></div>
+  </div>
+
+  <h3>Your target disk layout</h3>
+  <div class="partition-bar">
+    <div class="part part-efi">EFI<span>~100 MB</span></div>
+    <div class="part part-win">Windows (C:)<span>Existing — shrunk</span></div>
+    <div class="part part-swap">Swap<span>17 GB</span></div>
+    <div class="part part-linux">Linux /<span>~103 GB</span></div>
+  </div>
+
+  <p>The Linux installer will create the swap and root partitions itself from the unallocated space. You just need to carve out <strong>120 GB of unallocated space</strong> from Windows.</p>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <div class="callout-body">
+      <strong>Why 17 GB swap?</strong>
+      <p>Your machine has ~16 GB RAM. Hibernate writes all of RAM to the swap partition. To guarantee hibernate always works even when RAM is fully loaded, swap should be slightly larger than your physical RAM — 17 GB is the safe minimum.</p>
+    </div>
+  </div>
+
+  <h3>Shrink the Windows partition</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Open Disk Management</strong><p>Press <code>Win + X</code> → Disk Management (or run <code>diskmgmt.msc</code>)</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Right-click your C: drive → "Shrink Volume"</strong><p>Windows will calculate the maximum shrink amount</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Enter 122880 in the "Enter the amount of space to shrink in MB" field</strong><p>This equals 120 GB (120 × 1024 = 122880). Click Shrink.</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Leave the new space as "Unallocated"</strong><p>Do NOT create a new volume. The Linux installer will handle it.</p></div></div>
+  </div>
+
+  <div class="callout warning">
+    <span class="callout-icon">⚡</span>
+    <div class="callout-body">
+      <strong>If Windows won't shrink the full 120 GB</strong>
+      <p>Immovable system files (like the old hibernation file position) may be blocking it. Run <code>Disk Cleanup</code> → "Clean up system files", then try again. If still blocked, use the free tool <strong>MiniTool Partition Wizard</strong> which can shrink past these blocks.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 4 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">Download Linux Mint & Create Bootable USB<small>Getting the installer onto a USB drive</small></div>
+  </div>
+
+  <h3>Download Linux Mint Cinnamon</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Go to linuxmint.com → Download → Cinnamon edition</strong><p>Download the latest stable release (22.x at time of writing). Choose the 64-bit ISO.</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Verify the checksum (optional but recommended)</strong><p>On the download page, copy the SHA256 hash. In PowerShell: <code>Get-FileHash .\linuxmint-*.iso -Algorithm SHA256</code> and compare.</p></div></div>
+  </div>
+
+  <h3>Create the bootable USB with Rufus</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Download Rufus</strong><p>Get the portable version from rufus.ie — no install needed</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Plug in your USB drive</strong><p>Warning: everything on the USB will be erased</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>In Rufus, set these options exactly:</strong>
+      <p>• Device: your USB drive<br>
+      • Boot selection: the Linux Mint ISO you downloaded<br>
+      • Partition scheme: <strong>GPT</strong> (not MBR — your Windows 11 system uses UEFI/GPT)<br>
+      • Target system: <strong>UEFI (non CSM)</strong><br>
+      • File system: FAT32</p>
+    </div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Click START → Write in ISO Image mode when prompted</strong><p>Wait for it to finish (~5 minutes). Do not remove the USB.</p></div></div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">✓</span>
+    <div class="callout-body">
+      <strong>GPT vs MBR — why it matters</strong>
+      <p>Windows 11 requires UEFI, which uses GPT disk layout. If you write the USB in MBR mode, your BIOS won't see it as a valid boot option in UEFI mode. Always use GPT + UEFI when your system runs Windows 11.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 5 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">BIOS / UEFI Settings<small>Telling your computer to boot from USB</small></div>
+  </div>
+
+  <p>Shut down Windows completely (not restart — a full shutdown, since Fast Startup is disabled). Plug in the USB.</p>
+
+  <h3>Enter BIOS/UEFI</h3>
+  <table>
+    <tr><th>Laptop/PC Brand</th><th>Key to press at startup</th></tr>
+    <tr><td>Dell</td><td><code>F2</code> (BIOS) or <code>F12</code> (Boot Menu)</td></tr>
+    <tr><td>HP</td><td><code>F10</code> (BIOS) or <code>F9</code> (Boot Menu)</td></tr>
+    <tr><td>Lenovo</td><td><code>F1</code> / <code>F2</code> (BIOS) or <code>F12</code> (Boot Menu)</td></tr>
+    <tr><td>ASUS</td><td><code>F2</code> / <code>Del</code> (BIOS) or <code>F8</code> (Boot Menu)</td></tr>
+    <tr><td>Acer</td><td><code>F2</code> (BIOS) or <code>F12</code> (Boot Menu)</td></tr>
+    <tr><td>MSI</td><td><code>Del</code> (BIOS) or <code>F11</code> (Boot Menu)</td></tr>
+  </table>
+
+  <p>Press the key repeatedly right as the computer powers on, before Windows starts loading.</p>
+
+  <h3>Settings to change in BIOS</h3>
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Disable Secure Boot</strong><p>Find "Secure Boot" under Security or Boot tab → set to Disabled. Linux Mint can work with Secure Boot, but disabling it avoids driver headaches.</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Set USB as first boot device</strong><p>In Boot Order/Priority, move your USB drive to the top. Some BIOSes let you press F12 at startup to pick boot device directly — use that instead.</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Ensure SATA mode is AHCI (not RAID)</strong><p>Under Advanced/Storage. This is almost always already correct on modern systems.</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Save and Exit</strong><p>Usually F10. The machine will restart and boot from your USB.</p></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 6 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">Installing Linux Mint<small>The actual installation — detailed walkthrough</small></div>
+  </div>
+
+  <p>The machine will boot into the Linux Mint live desktop. Take a moment to try it — everything is fully functional before installing.</p>
+
+  <div class="steps">
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Double-click "Install Linux Mint" on the desktop</strong><p>The installer wizard opens.</p></div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Language — choose English (or your preference)</strong></div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Keyboard layout — select yours</strong><p>Click the "Detect Keyboard Layout" button to auto-detect.</p></div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Multimedia codecs — check "Install multimedia codecs"</strong><p>This adds MP3, video, and other media support. Recommended.</p></div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Installation type — select "Something else"</strong>
+      <p>Do NOT choose "Install alongside Windows" — that option doesn't give you control over the partition sizes. "Something else" gives you full control.</p>
+    </div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Partition the unallocated space manually</strong>
+      <p>You will see your disk with the unallocated 120 GB block. Create two partitions:</p>
+      <p><strong>Partition 1 — Swap:</strong><br>
+      Click the free space → + button<br>
+      Size: <code>17408</code> MB (17 GB)<br>
+      Type: Primary<br>
+      Use as: <strong>swap area</strong></p>
+      <p style="margin-top:8px"><strong>Partition 2 — Root (/):</strong><br>
+      Click remaining free space → + button<br>
+      Size: all remaining space<br>
+      Type: Primary<br>
+      Use as: <strong>Ext4 journaling file system</strong><br>
+      Mount point: <strong>/</strong></p>
+    </div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Boot loader location — leave as the main disk (e.g., /dev/sda or /dev/nvme0n1)</strong>
+      <p>Do NOT set it to the Linux root partition. It must go to the whole disk device so GRUB can manage both OSes.</p>
+    </div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Click "Install Now" → Continue</strong><p>The installer will write changes to disk and begin copying files (~15–25 minutes).</p></div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Set your timezone, username, and password</strong><p>Choose a strong password — this is also your <code>sudo</code> password.</p></div></div>
+
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>When prompted, click "Restart Now"</strong><p>Remove the USB when told. The machine will reboot into GRUB.</p></div></div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">✓</span>
+    <div class="callout-body">
+      <strong>If you only see Windows after reboot</strong>
+      <p>GRUB didn't take control of the boot order. Go back into BIOS and set the boot order to prioritize "Linux Mint" or "ubuntu" (GRUB registers as ubuntu in many BIOSes) over "Windows Boot Manager".</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 7 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-title">Set Linux as Default Boot<small>Configuring GRUB so Linux Mint boots without waiting</small></div>
+  </div>
+
+  <p>After installation, GRUB shows a menu at startup. By default it waits 10 seconds and may highlight Windows first depending on install order. This changes it so Linux Mint boots immediately (or with a short timeout so you can choose Windows when needed).</p>
+
+  <h3>Edit GRUB configuration</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo nano /etc/default/grub</div>
+
+  <p>Find and change these lines:</p>
+  <div class="cmd"><span class="comment"># Change default OS (0 = first entry, which is Linux Mint)</span>
+GRUB_DEFAULT=0
+
+<span class="comment"># Set timeout to 5 seconds (enough time to pick Windows if needed)</span>
+GRUB_TIMEOUT=5
+
+<span class="comment"># Optional: show the menu even on fast boot</span>
+GRUB_TIMEOUT_STYLE=menu</div>
+
+  <p>Save with <code>Ctrl+O</code>, Enter, then <code>Ctrl+X</code> to exit nano.</p>
+
+  <h3>Apply the changes</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo update-grub</div>
+
+  <p>GRUB will scan for all OSes and rebuild its config. You'll see it detect both Linux Mint and Windows Boot Manager. Reboot to confirm.</p>
+
+  <div class="callout info">
+    <span class="callout-icon">ℹ</span>
+    <div class="callout-body">
+      <strong>How GRUB_DEFAULT numbering works</strong>
+      <p><code>0</code> is always the first entry (Linux Mint). Windows will be further down the list, typically entry 4 or 5. You can also use the exact name: <code>GRUB_DEFAULT="Windows Boot Manager (on /dev/sda1)"</code> if you ever want to switch defaults without counting.</p>
+    </div>
+  </div>
+
+  <h3>Verify GRUB sees both OSes</h3>
+  <div class="cmd"><span class="prompt">$</span> grep -i "menuentry" /boot/grub/grub.cfg
+<span class="comment"># Should show Linux Mint entries AND a Windows Boot Manager entry</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 8 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-title">Enable Hibernate on Linux Mint<small>So you can fully power off and resume exactly where you left off</small></div>
+  </div>
+
+  <p>You already created a 17 GB swap partition during install. Now configure the system to use it for hibernation.</p>
+
+  <h3>Step 1 — Find your swap partition UUID</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo blkid | grep swap
+<span class="comment"># Note the UUID value — looks like: UUID="a1b2c3d4-e5f6-..."</span></div>
+
+  <h3>Step 2 — Verify swap is active</h3>
+  <div class="cmd"><span class="prompt">$</span> swapon --show
+<span class="comment"># Should show your swap partition with ~17G size</span></div>
+
+  <h3>Step 3 — Add resume parameter to GRUB</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo nano /etc/default/grub</div>
+
+  <p>Find the line <code>GRUB_CMDLINE_LINUX_DEFAULT</code> and add <code>resume=UUID=YOUR-UUID-HERE</code>:</p>
+  <div class="cmd">GRUB_CMDLINE_LINUX_DEFAULT="quiet splash resume=UUID=a1b2c3d4-e5f6-7890-abcd-ef1234567890"</div>
+
+  <div class="cmd"><span class="prompt">$</span> sudo update-grub</div>
+
+  <h3>Step 4 — Configure initramfs</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo nano /etc/initramfs-tools/conf.d/resume</div>
+  <p>Add this single line (with your actual UUID):</p>
+  <div class="cmd">RESUME=UUID=a1b2c3d4-e5f6-7890-abcd-ef1234567890</div>
+  <div class="cmd"><span class="prompt">$</span> sudo update-initramfs -u</div>
+
+  <h3>Step 5 — Test hibernate</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo systemctl hibernate
+<span class="comment"># Machine powers off. Press power button — should resume your session.</span></div>
+
+  <h3>Add Hibernate to the power menu (optional but useful)</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo nano /etc/polkit-1/localauthority/50-local.d/com.ubuntu.enable-hibernate.pkla</div>
+  <p>Paste this:</p>
+  <div class="cmd">[Re-enable hibernate by default in upower]
+Identity=unix-user:*
+Action=org.freedesktop.upower.hibernate
+ResultActive=yes
+
+[Re-enable hibernate by default in logind]
+Identity=unix-user:*
+Action=org.freedesktop.login1.hibernate
+ResultActive=yes</div>
+  <p>Log out and back in. Hibernate now appears in the power menu.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 9 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div class="section-title">Post-Install: Developer Setup<small>Android and web development environment</small></div>
+  </div>
+
+  <h3>First — update everything</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo apt update && sudo apt upgrade -y</div>
+
+  <h3>Essential tools</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo apt install -y git curl wget build-essential pkg-config unzip zip xz-utils \
+  libglu1-mesa ca-certificates gnupg openssh-client htop neofetch jq ripgrep fd-find tree \
+  python3 python3-venv python3-pip python3-dev pipx ffmpeg xvfb gh</div>
+
+  <h3>Node.js (via NVM — recommended over apt) <span class="badge web">WEB</span></h3>
+  <div class="cmd"><span class="prompt">$</span> curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+<span class="prompt">$</span> source ~/.bashrc
+<span class="prompt">$</span> nvm install --lts
+<span class="prompt">$</span> nvm alias default 'lts/*'
+<span class="prompt">$</span> nvm use default
+<span class="prompt">$</span> node --version && npm --version</div>
+
+  <h3>Codex CLI — so this assistant works on Linux</h3>
+  <div class="cmd"><span class="prompt">$</span> npm install -g @openai/codex
+<span class="prompt">$</span> codex --login
+<span class="prompt">$</span> codex --version</div>
+
+  <h3>Java (required for Android development) <span class="badge android">ANDROID</span></h3>
+  <div class="cmd"><span class="prompt">$</span> sudo apt install -y openjdk-17-jdk
+<span class="prompt">$</span> java -version</div>
+
+  <h3>Android Studio <span class="badge android">ANDROID</span></h3>
+  <p>Linux Mint blocks Snap by default, so use the official Linux <code>.tar.gz</code> from Android Developers instead of Snap.</p>
+  <div class="cmd"><span class="comment"># Download the Linux .tar.gz from https://developer.android.com/studio first</span>
+<span class="prompt">$</span> sudo apt install -y libc6:amd64 libstdc++6:amd64 lib32z1 libbz2-1.0:amd64
+<span class="prompt">$</span> mkdir -p ~/Applications
+<span class="prompt">$</span> tar -xzf ~/Downloads/android-studio-*-linux.tar.gz -C ~/Applications
+<span class="prompt">$</span> ~/Applications/android-studio/bin/studio.sh</div>
+
+  <p>In Android Studio's SDK Manager, install:</p>
+  <ul>
+    <li>Android SDK Platform (latest + any target API you need)</li>
+    <li>Android SDK Build-Tools</li>
+    <li>Android Emulator</li>
+    <li>Android SDK Platform-Tools</li>
+    <li>Android SDK Command-line Tools</li>
+  </ul>
+
+  <h3>Set ANDROID_HOME environment variable <span class="badge android">ANDROID</span></h3>
+  <div class="cmd"><span class="prompt">$</span> echo 'export ANDROID_HOME=$HOME/Android/Sdk' >> ~/.bashrc
+<span class="prompt">$</span> echo 'export PATH=$PATH:$ANDROID_HOME/emulator' >> ~/.bashrc
+<span class="prompt">$</span> echo 'export PATH=$PATH:$ANDROID_HOME/tools' >> ~/.bashrc
+<span class="prompt">$</span> echo 'export PATH=$PATH:$ANDROID_HOME/tools/bin' >> ~/.bashrc
+<span class="prompt">$</span> echo 'export PATH=$PATH:$ANDROID_HOME/platform-tools' >> ~/.bashrc
+<span class="prompt">$</span> source ~/.bashrc</div>
+
+  <h3>Flutter (if building Flutter apps) <span class="badge android">ANDROID</span> <span class="badge web">WEB</span></h3>
+  <div class="cmd"><span class="prompt">$</span> mkdir -p ~/development
+<span class="prompt">$</span> git clone https://github.com/flutter/flutter.git -b stable ~/development/flutter
+<span class="prompt">$</span> echo 'export PATH="$PATH:$HOME/development/flutter/bin"' >> ~/.bashrc
+<span class="prompt">$</span> source ~/.bashrc
+<span class="prompt">$</span> flutter doctor
+<span class="prompt">$</span> flutter doctor --android-licenses
+<span class="comment"># Follow any remaining setup steps it reports</span></div>
+
+  <h3>VS Code <span class="badge web">WEB</span> <span class="badge android">ANDROID</span></h3>
+  <div class="cmd"><span class="prompt">$</span> wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+<span class="prompt">$</span> sudo install -D -o root -g root -m 644 packages.microsoft.gpg /usr/share/keyrings/packages.microsoft.gpg
+<span class="prompt">$</span> sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/usr/share/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
+<span class="prompt">$</span> rm -f packages.microsoft.gpg
+<span class="prompt">$</span> sudo apt update
+<span class="prompt">$</span> sudo apt install -y code</div>
+
+  <h3>ADB (Android Debug Bridge) — USB debugging</h3>
+  <div class="cmd"><span class="comment"># Enable USB access for Android devices without sudo</span>
+<span class="prompt">$</span> sudo apt install -y android-tools-adb
+<span class="prompt">$</span> sudo usermod -aG plugdev $USER
+<span class="comment"># Log out and back in, then connect your device</span>
+<span class="prompt">$</span> adb devices</div>
+
+  <h3>KVM for Android Emulator acceleration</h3>
+  <div class="cmd"><span class="comment"># Check if your CPU supports virtualization</span>
+<span class="prompt">$</span> egrep -c '(vmx|svm)' /proc/cpuinfo
+<span class="comment"># If > 0, you're good. Install KVM:</span>
+<span class="prompt">$</span> sudo apt install -y qemu-kvm libvirt-daemon-system
+<span class="prompt">$</span> sudo usermod -aG kvm $USER
+<span class="comment"># Log out and back in. Android emulator will now use hardware acceleration.</span></div>
+
+  <h3>Project-specific setup for your repos</h3>
+  <p>This is the checklist to run after copying your projects into Linux, preferably under <code>~/projects</code>. It is based on your current folders: <code>cpa</code>, <code>cues</code>, <code>atmos</code>, and <code>watever</code>.</p>
+
+  <table>
+    <tr>
+      <th>Project</th>
+      <th>Stack detected</th>
+      <th>Linux tools needed</th>
+    </tr>
+    <tr>
+      <td><code>cpa</code></td>
+      <td>Python automation with Playwright, Playwright Stealth, Camoufox, Xvfb, ffmpeg</td>
+      <td>Python venv, pip, Playwright browsers, Camoufox browser fetch, ffmpeg, Xvfb</td>
+    </tr>
+    <tr>
+      <td><code>cues</code></td>
+      <td>Flutter app with Android target and overlay/window packages</td>
+      <td>Flutter stable, Android Studio, Android SDK, platform-tools, KVM</td>
+    </tr>
+    <tr>
+      <td><code>atmos</code></td>
+      <td>Next.js 14, React, TypeScript, Supabase, Stripe, Gemini, Vitest, Flutter mobile app</td>
+      <td>Node 20, npm, Supabase CLI, Flutter, Android SDK</td>
+    </tr>
+    <tr>
+      <td><code>watever</code></td>
+      <td>Next.js 14, TypeScript, Supabase, GitHub OAuth/webhooks, Gemini, QStash, Stripe</td>
+      <td>Node 20, npm, Supabase CLI, smee-client, build/lint workflow</td>
+    </tr>
+  </table>
+
+  <h3>Python automation stack for <code>cpa</code></h3>
+  <div class="cmd"><span class="prompt">$</span> mkdir -p ~/projects
+<span class="prompt">$</span> cd ~/projects/cpa
+<span class="prompt">$</span> python3 -m venv .venv
+<span class="prompt">$</span> source .venv/bin/activate
+<span class="prompt">$</span> python -m pip install --upgrade pip wheel setuptools
+<span class="prompt">$</span> python -m pip install -r requirements.txt
+<span class="prompt">$</span> python -m playwright install --with-deps chromium
+<span class="prompt">$</span> python -m camoufox fetch
+<span class="prompt">$</span> ffmpeg -version
+<span class="prompt">$</span> xvfb-run --help | head</div>
+
+  <h3>Downloader/media tools</h3>
+  <div class="cmd"><span class="prompt">$</span> pipx ensurepath
+<span class="prompt">$</span> pipx install yt-dlp
+<span class="prompt">$</span> yt-dlp --version
+<span class="prompt">$</span> ffmpeg -version</div>
+
+  <h3>Node/Next.js/Supabase stack for <code>atmos</code> and <code>watever</code></h3>
+  <div class="cmd"><span class="prompt">$</span> nvm install 20
+<span class="prompt">$</span> nvm use 20
+<span class="prompt">$</span> nvm alias default 20
+<span class="prompt">$</span> npm install -g vercel smee-client
+<span class="prompt">$</span> npx supabase --help
+<span class="prompt">$</span> npx wrangler --version
+
+<span class="prompt">$</span> cd ~/projects/atmos
+<span class="prompt">$</span> npm ci
+<span class="prompt">$</span> npm run lint
+<span class="prompt">$</span> npm test
+<span class="prompt">$</span> npm run build
+
+<span class="prompt">$</span> cd ~/projects/watever
+<span class="prompt">$</span> npm ci
+<span class="prompt">$</span> npm run lint
+<span class="prompt">$</span> npm run build
+<span class="comment"># Do not run npm run dev in watever unless you intentionally override the repo warning.</span></div>
+
+  <h3>Flutter project setup for <code>cues</code> and <code>atmos/mobile</code></h3>
+  <div class="cmd"><span class="prompt">$</span> flutter doctor
+<span class="prompt">$</span> flutter doctor --android-licenses
+
+<span class="prompt">$</span> cd ~/projects/cues
+<span class="prompt">$</span> flutter pub get
+<span class="prompt">$</span> flutter analyze
+
+<span class="prompt">$</span> cd ~/projects/atmos/mobile
+<span class="prompt">$</span> flutter pub get
+<span class="prompt">$</span> flutter analyze</div>
+
+  <h3>Cloud/service CLIs to log into after install</h3>
+  <div class="cmd"><span class="prompt">$</span> gh auth login
+<span class="prompt">$</span> npx supabase login
+<span class="prompt">$</span> vercel login
+<span class="prompt">$</span> npx wrangler login
+<span class="comment"># Then copy each repo's .env.example to .env.local or .env and fill secrets manually.</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 10 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title">Troubleshooting Common Issues<small>Things that can go wrong and how to fix them</small></div>
+  </div>
+
+  <table>
+    <tr>
+      <th>Problem</th>
+      <th>Cause</th>
+      <th>Fix</th>
+    </tr>
+    <tr>
+      <td>Only Windows boots, GRUB never appears</td>
+      <td>Windows Boot Manager is still first in UEFI boot order</td>
+      <td>Enter BIOS → set "ubuntu" / "GRUB" above "Windows Boot Manager"</td>
+    </tr>
+    <tr>
+      <td>GRUB shows "error: unknown filesystem"</td>
+      <td>GRUB installed to wrong device</td>
+      <td>Boot from USB → Try Linux Mint → open terminal → <code>sudo grub-install /dev/sda && sudo update-grub</code></td>
+    </tr>
+    <tr>
+      <td>Windows says "disk needs to be repaired" after booting Linux</td>
+      <td>Fast Startup was still ON when you first booted Linux</td>
+      <td>Boot Windows, let it repair. Then re-confirm Fast Startup is disabled and never use "Restart" from Linux to go into Windows — always do a full power-off.</td>
+    </tr>
+    <tr>
+      <td>WiFi doesn't work in Linux</td>
+      <td>Proprietary driver not installed</td>
+      <td>Open Driver Manager (Menu → Administration → Driver Manager) → install the recommended WiFi driver</td>
+    </tr>
+    <tr>
+      <td>Hibernate doesn't work — resumes to login screen fresh</td>
+      <td>resume= kernel parameter missing or wrong UUID</td>
+      <td>Re-check Section 8. Run <code>cat /etc/initramfs-tools/conf.d/resume</code> and verify the UUID matches <code>sudo blkid | grep swap</code></td>
+    </tr>
+    <tr>
+      <td>Clock is wrong in Windows after using Linux</td>
+      <td>Linux uses UTC hardware clock; Windows uses local time</td>
+      <td>Run in Linux: <code>timedatectl set-local-rtc 1 --adjust-system-clock</code></td>
+    </tr>
+    <tr>
+      <td>Android emulator says "cannot open /dev/kvm"</td>
+      <td>KVM group not applied yet</td>
+      <td>Run <code>groups</code> to verify "kvm" is listed. If not, log out and back in after running <code>sudo usermod -aG kvm $USER</code></td>
+    </tr>
+    <tr>
+      <td>Touchpad / display brightness / function keys not working</td>
+      <td>Kernel driver mismatch</td>
+      <td>Open Driver Manager, install any recommended kernel or hardware drivers. Also try: <code>sudo apt install linux-headers-$(uname -r)</code></td>
+    </tr>
+  </table>
+
+  <div class="callout tip" style="margin-top:24px">
+    <span class="callout-icon">✓</span>
+    <div class="callout-body">
+      <strong>Always have a recovery path</strong>
+      <p>Keep your Linux Mint USB drive. If GRUB ever breaks (e.g. after a Windows update), you can boot from USB → open terminal → reinstall GRUB in 2 commands. Windows updates sometimes overwrite the GRUB bootloader — this is normal and easily fixed.</p>
+    </div>
+  </div>
+
+  <h3>Reinstall GRUB after Windows overwrites it</h3>
+  <div class="cmd"><span class="comment"># Boot from Linux Mint USB, open terminal</span>
+<span class="prompt">$</span> sudo mount /dev/nvme0n1p5 /mnt      <span class="comment"># mount your Linux root partition</span>
+<span class="prompt">$</span> sudo mount /dev/nvme0n1p1 /mnt/boot/efi   <span class="comment"># mount EFI partition</span>
+<span class="prompt">$</span> sudo grub-install --root-directory=/mnt /dev/nvme0n1
+<span class="prompt">$</span> sudo update-grub
+<span class="comment"># Replace nvme0n1 with sda if you have a SATA drive, not NVMe</span></div>
+
+  <br><br>
+
+  <div style="border: 2px solid var(--mint); border-radius: 10px; padding: 20px 24px; background: var(--mint-light); margin-top: 16px;">
+    <div style="font-size: 13pt; font-weight: 700; color: var(--mint-dark); margin-bottom: 8px;">You're good to go</div>
+    <p style="margin: 0; color: var(--gray-700); font-size: 10pt;">
+      After following this guide you will have Linux Mint Cinnamon booting by default, Windows 11 accessible via the GRUB menu, full hibernate + sleep support, and a complete Android + web development environment. Keep this USB drive safe — it's your recovery tool.
+    </p>
+  </div>
+</div>
+
+</div><!-- end .content -->
+
+<script>
+  // Auto-open print dialog hint
+  document.title = "Dual Boot Guide - Windows 11 + Linux Mint Cinnamon";
+</script>
+</body>
+</html>

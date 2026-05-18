@@ -462,7 +462,7 @@
   <h1>Windows 11 +<br><span>Linux Mint Cinnamon</span><br>Dual Boot</h1>
   <p class="cover-subtitle">Step-by-step guide to dual booting with Linux as the default — optimized for Android & web development</p>
   <div class="cover-specs">
-    <div class="spec-pill"><strong>Linux Partition</strong>120 GB</div>
+    <div class="spec-pill"><strong>Linux Partition</strong>130 GB</div>
     <div class="spec-pill"><strong>Distro</strong>Linux Mint Cinnamon</div>
     <div class="spec-pill"><strong>Default Boot</strong>Linux Mint</div>
     <div class="spec-pill"><strong>Bootloader</strong>GRUB 2</div>
@@ -483,10 +483,11 @@
   <div class="toc-entry"><span class="toc-num">4</span><span class="toc-label">Download Linux Mint & Create Bootable USB</span><span class="toc-dots"></span></div>
   <div class="toc-entry"><span class="toc-num">5</span><span class="toc-label">BIOS / UEFI Settings</span><span class="toc-dots"></span></div>
   <div class="toc-entry"><span class="toc-num">6</span><span class="toc-label">Installing Linux Mint — Step by Step</span><span class="toc-dots"></span></div>
-  <div class="toc-entry"><span class="toc-num">7</span><span class="toc-label">Set Linux as Default Boot (GRUB)</span><span class="toc-dots"></span></div>
-  <div class="toc-entry"><span class="toc-num">8</span><span class="toc-label">Enable Hibernate on Linux Mint</span><span class="toc-dots"></span></div>
-  <div class="toc-entry"><span class="toc-num">9</span><span class="toc-label">Post-Install: Developer Setup</span><span class="toc-dots"></span></div>
-  <div class="toc-entry"><span class="toc-num">10</span><span class="toc-label">Troubleshooting Common Issues</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">7</span><span class="toc-label">First Linux Boot: Chrome + Codex</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">8</span><span class="toc-label">Set Linux as Default Boot (GRUB)</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">9</span><span class="toc-label">Enable Hibernate on Linux Mint</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">10</span><span class="toc-label">Post-Install: Developer Setup</span><span class="toc-dots"></span></div>
+  <div class="toc-entry"><span class="toc-num">11</span><span class="toc-label">Troubleshooting Common Issues</span><span class="toc-dots"></span></div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════ SECTION 0 -->
@@ -551,7 +552,7 @@
     <li>Know your Windows product key — run <code>wmic path softwarelicensingservice get OA3xOriginalProductKey</code> in PowerShell and save it</li>
     <li>Have at least an 8 GB USB drive (16 GB preferred) — it will be fully erased</li>
     <li>Know your WiFi password — you may need to reconnect in Linux</li>
-    <li>Check you have at least 150 GB free on your Windows C: drive (120 GB for Linux + buffer)</li>
+    <li>Check you have at least 160 GB free on your Windows C: drive (130 GB for Linux + buffer)</li>
     <li>Note whether your system uses UEFI or Legacy BIOS (almost certainly UEFI on Windows 11)</li>
     <li>Charge your laptop or plug in — never partition on battery alone</li>
   </ul>
@@ -616,7 +617,7 @@ Get-ChildItem $env:LOCALAPPDATA -Directory -Force | ForEach-Object {
 <div class="section">
   <div class="section-header">
     <div class="section-num">3</div>
-    <div class="section-title">Shrink Windows & Create the Partition<small>Making room for the 120 GB Linux install</small></div>
+    <div class="section-title">Shrink Windows & Create the Partition<small>Making room for the 130 GB Linux install</small></div>
   </div>
 
   <h3>Your target disk layout</h3>
@@ -624,10 +625,10 @@ Get-ChildItem $env:LOCALAPPDATA -Directory -Force | ForEach-Object {
     <div class="part part-efi">EFI<span>~100 MB</span></div>
     <div class="part part-win">Windows (C:)<span>Existing — shrunk</span></div>
     <div class="part part-swap">Swap<span>17 GB</span></div>
-    <div class="part part-linux">Linux /<span>~103 GB</span></div>
+    <div class="part part-linux">Linux /<span>~113 GB</span></div>
   </div>
 
-  <p>The Linux installer will create the swap and root partitions itself from the unallocated space. You just need to carve out <strong>120 GB of unallocated space</strong> from Windows.</p>
+  <p>The Linux installer will create the swap and root partitions itself from the unallocated space. You just need to carve out <strong>130 GB of unallocated space</strong> from Windows.</p>
 
   <div class="callout info">
     <span class="callout-icon">ℹ</span>
@@ -641,15 +642,15 @@ Get-ChildItem $env:LOCALAPPDATA -Directory -Force | ForEach-Object {
   <div class="steps">
     <div class="step"><div class="step-num"></div><div class="step-body"><strong>Open Disk Management</strong><p>Press <code>Win + X</code> → Disk Management (or run <code>diskmgmt.msc</code>)</p></div></div>
     <div class="step"><div class="step-num"></div><div class="step-body"><strong>Right-click your C: drive → "Shrink Volume"</strong><p>Windows will calculate the maximum shrink amount</p></div></div>
-    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Enter 122880 in the "Enter the amount of space to shrink in MB" field</strong><p>This equals 120 GB (120 × 1024 = 122880). Click Shrink.</p></div></div>
+    <div class="step"><div class="step-num"></div><div class="step-body"><strong>Enter 133120 in the "Enter the amount of space to shrink in MB" field</strong><p>This equals 130 GB (130 × 1024 = 133120). Click Shrink.</p></div></div>
     <div class="step"><div class="step-num"></div><div class="step-body"><strong>Leave the new space as "Unallocated"</strong><p>Do NOT create a new volume. The Linux installer will handle it.</p></div></div>
   </div>
 
   <div class="callout warning">
     <span class="callout-icon">⚡</span>
     <div class="callout-body">
-      <strong>If Windows won't shrink the full 120 GB</strong>
-      <p>Immovable system files (like the old hibernation file position) may be blocking it. Run <code>Disk Cleanup</code> → "Clean up system files", then try again. If still blocked, use the free tool <strong>MiniTool Partition Wizard</strong> which can shrink past these blocks.</p>
+      <strong>If Windows won't shrink the full 130 GB</strong>
+      <p>If Disk Management only offers a tiny shrink amount, Windows has an immovable NTFS file near the end of C:. In your case the blocker was <code>$Mft::$BITMAP</code>. Use <strong>MiniTool Partition Wizard Free</strong>: select <code>C:</code> on the internal SSD, choose <strong>Move/Resize</strong>, set <strong>Unallocated Space After</strong> to about <code>130 GB</code>, click OK, then Apply. If it asks to reboot and finish before Windows starts, allow it.</p>
     </div>
   </div>
 </div>
@@ -744,7 +745,7 @@ Get-ChildItem $env:LOCALAPPDATA -Directory -Force | ForEach-Object {
     </div></div>
 
     <div class="step"><div class="step-num"></div><div class="step-body"><strong>Partition the unallocated space manually</strong>
-      <p>You will see your disk with the unallocated 120 GB block. Create two partitions:</p>
+      <p>You will see your disk with the unallocated 130 GB block. Create two partitions:</p>
       <p><strong>Partition 1 — Swap:</strong><br>
       Click the free space → + button<br>
       Size: <code>17408</code> MB (17 GB)<br>
@@ -782,6 +783,51 @@ Get-ChildItem $env:LOCALAPPDATA -Directory -Force | ForEach-Object {
 <div class="section">
   <div class="section-header">
     <div class="section-num">7</div>
+    <div class="section-title">First Linux Boot: Get Codex Working<small>Install Node, Chrome, then Codex CLI before the rest of the setup</small></div>
+  </div>
+
+  <p>Do this immediately after Linux Mint boots successfully and WiFi is connected. The goal is to get the assistant working first, so the rest of the Linux setup can be done from inside Linux.</p>
+
+  <h3>1. Update Linux Mint first</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo apt update && sudo apt upgrade -y</div>
+
+  <h3>2. Install baseline tools</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo apt install -y git curl wget build-essential pkg-config unzip zip xz-utils \
+  libglu1-mesa ca-certificates gnupg openssh-client htop neofetch jq ripgrep fd-find tree \
+  python3 python3-venv python3-pip python3-dev pipx ffmpeg xvfb gh</div>
+
+  <h3>3. Install Node.js and npm through NVM</h3>
+  <div class="cmd"><span class="prompt">$</span> curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+<span class="prompt">$</span> source ~/.bashrc
+<span class="prompt">$</span> nvm install --lts
+<span class="prompt">$</span> nvm alias default 'lts/*'
+<span class="prompt">$</span> nvm use default
+<span class="prompt">$</span> node --version && npm --version</div>
+
+  <h3>4. Install Google Chrome for browser login</h3>
+  <div class="cmd"><span class="prompt">$</span> wget -O google-chrome-stable_current_amd64.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+<span class="prompt">$</span> sudo apt install -y ./google-chrome-stable_current_amd64.deb
+<span class="prompt">$</span> xdg-settings set default-web-browser google-chrome.desktop
+<span class="prompt">$</span> google-chrome --version</div>
+
+  <h3>5. Install and authenticate Codex CLI</h3>
+  <div class="cmd"><span class="prompt">$</span> npm install -g @openai/codex
+<span class="prompt">$</span> codex login
+<span class="prompt">$</span> codex --version</div>
+
+  <div class="callout tip">
+    <span class="callout-icon">✓</span>
+    <div class="callout-body">
+      <strong>After login works</strong>
+      <p>You can open a terminal anywhere in Linux and run <code>codex</code>. From that point, continue the remaining guide from Linux instead of relying on Windows.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SECTION 8 -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">8</div>
     <div class="section-title">Set Linux as Default Boot<small>Configuring GRUB so Linux Mint boots without waiting</small></div>
   </div>
 
@@ -820,10 +866,10 @@ GRUB_TIMEOUT_STYLE=menu</div>
 <span class="comment"># Should show Linux Mint entries AND a Windows Boot Manager entry</span></div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════ SECTION 8 -->
+<!-- ══════════════════════════════════════════════════════ SECTION 9 -->
 <div class="section">
   <div class="section-header">
-    <div class="section-num">8</div>
+    <div class="section-num">9</div>
     <div class="section-title">Enable Hibernate on Linux Mint<small>So you can fully power off and resume exactly where you left off</small></div>
   </div>
 
@@ -870,33 +916,14 @@ ResultActive=yes</div>
   <p>Log out and back in. Hibernate now appears in the power menu.</p>
 </div>
 
-<!-- ══════════════════════════════════════════════════════ SECTION 9 -->
+<!-- ══════════════════════════════════════════════════════ SECTION 10 -->
 <div class="section">
   <div class="section-header">
-    <div class="section-num">9</div>
+    <div class="section-num">10</div>
     <div class="section-title">Post-Install: Developer Setup<small>Android and web development environment</small></div>
   </div>
 
-  <h3>First — update everything</h3>
-  <div class="cmd"><span class="prompt">$</span> sudo apt update && sudo apt upgrade -y</div>
-
-  <h3>Essential tools</h3>
-  <div class="cmd"><span class="prompt">$</span> sudo apt install -y git curl wget build-essential pkg-config unzip zip xz-utils \
-  libglu1-mesa ca-certificates gnupg openssh-client htop neofetch jq ripgrep fd-find tree \
-  python3 python3-venv python3-pip python3-dev pipx ffmpeg xvfb gh</div>
-
-  <h3>Node.js (via NVM — recommended over apt) <span class="badge web">WEB</span></h3>
-  <div class="cmd"><span class="prompt">$</span> curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
-<span class="prompt">$</span> source ~/.bashrc
-<span class="prompt">$</span> nvm install --lts
-<span class="prompt">$</span> nvm alias default 'lts/*'
-<span class="prompt">$</span> nvm use default
-<span class="prompt">$</span> node --version && npm --version</div>
-
-  <h3>Codex CLI — so this assistant works on Linux</h3>
-  <div class="cmd"><span class="prompt">$</span> npm install -g @openai/codex
-<span class="prompt">$</span> codex --login
-<span class="prompt">$</span> codex --version</div>
+  <p>This section assumes you already completed Section 7, which installs the baseline tools, Node/npm, Google Chrome, and Codex CLI. Continue here for Android, Python automation, and the project-specific stack.</p>
 
   <h3>Java (required for Android development) <span class="badge android">ANDROID</span></h3>
   <div class="cmd"><span class="prompt">$</span> sudo apt install -y openjdk-17-jdk
@@ -935,14 +962,6 @@ ResultActive=yes</div>
 <span class="prompt">$</span> flutter doctor
 <span class="prompt">$</span> flutter doctor --android-licenses
 <span class="comment"># Follow any remaining setup steps it reports</span></div>
-
-  <h3>VS Code <span class="badge web">WEB</span> <span class="badge android">ANDROID</span></h3>
-  <div class="cmd"><span class="prompt">$</span> wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
-<span class="prompt">$</span> sudo install -D -o root -g root -m 644 packages.microsoft.gpg /usr/share/keyrings/packages.microsoft.gpg
-<span class="prompt">$</span> sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/usr/share/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
-<span class="prompt">$</span> rm -f packages.microsoft.gpg
-<span class="prompt">$</span> sudo apt update
-<span class="prompt">$</span> sudo apt install -y code</div>
 
   <h3>ADB (Android Debug Bridge) — USB debugging</h3>
   <div class="cmd"><span class="comment"># Enable USB access for Android devices without sudo</span>
@@ -1046,12 +1065,60 @@ ResultActive=yes</div>
 <span class="prompt">$</span> vercel login
 <span class="prompt">$</span> npx wrangler login
 <span class="comment"># Then copy each repo's .env.example to .env.local or .env and fill secrets manually.</span></div>
+
+  <h3>Final editors and agentic coding tools</h3>
+  <p>Install these after Codex is working and the core dev stack is in place. VS Code is included here so all editor/agent tools are grouped together.</p>
+
+  <h3>VS Code <span class="badge web">WEB</span> <span class="badge android">ANDROID</span></h3>
+  <div class="cmd"><span class="prompt">$</span> wget -qO- https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor > packages.microsoft.gpg
+<span class="prompt">$</span> sudo install -D -o root -g root -m 644 packages.microsoft.gpg /usr/share/keyrings/packages.microsoft.gpg
+<span class="prompt">$</span> sudo sh -c 'echo "deb [arch=amd64,arm64,armhf signed-by=/usr/share/keyrings/packages.microsoft.gpg] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list'
+<span class="prompt">$</span> rm -f packages.microsoft.gpg
+<span class="prompt">$</span> sudo apt update
+<span class="prompt">$</span> sudo apt install -y code
+<span class="prompt">$</span> code --version</div>
+
+  <h3>Zed editor</h3>
+  <div class="cmd"><span class="prompt">$</span> curl -f https://zed.dev/install.sh | sh
+<span class="prompt">$</span> echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+<span class="prompt">$</span> source ~/.bashrc
+<span class="prompt">$</span> zed --version</div>
+
+  <h3>Gemini CLI</h3>
+  <div class="cmd"><span class="prompt">$</span> npm install -g @google/gemini-cli@latest
+<span class="prompt">$</span> gemini --version
+<span class="prompt">$</span> gemini
+<span class="comment"># Choose "Login with Google" in the prompt and finish the browser auth flow.</span></div>
+
+  <h3>Claude Code</h3>
+  <div class="cmd"><span class="prompt">$</span> curl -fsSL https://claude.ai/install.sh | bash
+<span class="prompt">$</span> source ~/.bashrc
+<span class="prompt">$</span> claude --version
+<span class="prompt">$</span> claude
+<span class="comment"># Inside Claude Code, type /login and finish the browser auth flow.</span></div>
+
+  <h3>Google Antigravity</h3>
+  <div class="cmd"><span class="prompt">$</span> sudo mkdir -p /etc/apt/keyrings
+<span class="prompt">$</span> curl -fsSL https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg | \
+  sudo gpg --dearmor --yes -o /etc/apt/keyrings/antigravity-repo-key.gpg
+<span class="prompt">$</span> echo "deb [signed-by=/etc/apt/keyrings/antigravity-repo-key.gpg] https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/ antigravity-debian main" | \
+  sudo tee /etc/apt/sources.list.d/antigravity.list > /dev/null
+<span class="prompt">$</span> sudo apt update
+<span class="prompt">$</span> sudo apt install -y antigravity
+<span class="prompt">$</span> command -v antigravity</div>
+
+  <h3>T3 Code</h3>
+  <div class="cmd"><span class="comment"># Requires at least one provider CLI already authenticated: Codex, Claude Code, OpenCode, Cursor, etc.</span>
+<span class="prompt">$</span> npm install -g t3
+<span class="prompt">$</span> t3 --version
+<span class="prompt">$</span> t3
+<span class="comment"># Alternative without global install: npx t3</span></div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════ SECTION 10 -->
+<!-- ══════════════════════════════════════════════════════ SECTION 11 -->
 <div class="section">
   <div class="section-header">
-    <div class="section-num">10</div>
+    <div class="section-num">11</div>
     <div class="section-title">Troubleshooting Common Issues<small>Things that can go wrong and how to fix them</small></div>
   </div>
 
